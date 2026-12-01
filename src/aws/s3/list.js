@@ -1,9 +1,8 @@
 import { ListObjectsV2Command } from '@aws-sdk/client-s3';
 
-const query = async ( { client, bucket, nativeArgs, recursive, paginationToken, items = [], prefixes = [] } ) => {
+const query = async ( { client, nativeArgs, recursive, paginationToken, items = [], prefixes = [] } ) => {
   const response = await client.send( new ListObjectsV2Command( {
     ...nativeArgs,
-    Bucket: bucket,
     ...( paginationToken && { ContinuationToken: paginationToken } )
   } ) );
 
@@ -15,7 +14,7 @@ const query = async ( { client, bucket, nativeArgs, recursive, paginationToken, 
   };
 
   if ( recursive && result.paginationToken ) {
-    return query( { client, bucket, nativeArgs, recursive, ...result } );
+    return query( { client, nativeArgs, recursive, ...result } );
   }
 
   return {
@@ -25,5 +24,5 @@ const query = async ( { client, bucket, nativeArgs, recursive, paginationToken, 
   };
 };
 
-export const list = async ( client, bucket, nativeArgs, { recursive = false, paginationToken } = {} ) =>
-  query( { client, bucket, nativeArgs, recursive, paginationToken } );
+export const list = async ( client, nativeArgs, { recursive = false, paginationToken } = {} ) =>
+  query( { client, nativeArgs, recursive, paginationToken } );
