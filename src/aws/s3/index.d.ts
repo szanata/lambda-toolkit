@@ -7,12 +7,14 @@ import { getSignedPostUrl } from './get_signed_post_url.js';
 import { getSignedUploadUrl } from './get_signed_upload_url.js';
 import { getSignedUrl } from './get_signed_url.js';
 import { head } from './head.js';
+import { list } from './list.js';
 import { remove } from './remove.js';
 import { upload } from './upload.js';
 export type { CopyObjectCommandOutput } from './copy.js';
 export type { GetObjectCommandOutput } from './get_object.js';
 export type { PutObjectCommandOutput } from './upload.js';
 export type { HeadObjectCommandOutput } from './head.js';
+export type { S3ListResult } from './list.js';
 export type { PresignedPost } from './get_signed_post_url.js';
 export type { DeleteObjectCommandOutput } from './remove.js';
 
@@ -65,6 +67,11 @@ export interface S3 {
    * Get metadata about an object without downloading it.
    */
   head: typeof head;
+
+  /**
+   * List the objects of a bucket with pagination support.
+   */
+  list: typeof list;
 
   /**
    * Delete an object.
