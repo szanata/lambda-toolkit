@@ -1,7 +1,7 @@
 import { LambdaApi } from './lambda_api.js';
 import { Event } from './event.js';
 import { describe, it } from 'node:test';
-import { ok, partialDeepStrictEqual, strictEqual } from 'node:assert';
+import { deepStrictEqual, ok, partialDeepStrictEqual, strictEqual } from 'node:assert';
 
 const awsEvent = {
   version: '2.0',
@@ -64,6 +64,29 @@ describe( 'Api Spec', () => {
         body: '',
         headers: {
           'X-Custom': 'Foo'
+        }
+      } );
+    } );
+
+    it( 'Should not keep the headers of a response in the following ones', async () => {
+      const postEvent = structuredClone( awsEvent );
+      postEvent.requestContext.http.method = 'POST';
+
+      const api = new LambdaApi();
+      api.addHandler( { method: 'POST', fn: _ => [ 201, { color: 'red' }, { Location: '/foo' } ] } );
+      api.addHandler( { method: 'GET', fn: _ => 204 } );
+
+      await api.process( postEvent );
+      const result = await api.process( awsEvent );
+
+      deepStrictEqual( result, {
+        isBase64Encoded: false,
+        statusCode: 204,
+        body: '',
+        headers: {
+          'Cache-Control': 'no-store',
+          'Access-Control-Allow-Origin': '*',
+          'Content-Length': 0
         }
       } );
     } );

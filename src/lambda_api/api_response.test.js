@@ -137,4 +137,22 @@ describe( 'Lambda API: Api Response Spec', () => {
       }
     } );
   } );
+
+  it( 'Should not keep the headers of the previous content', () => {
+    const response = new ApiResponse( { headers: { 'X-Foo': 'bar' } } );
+    response.setContent( 302, { color: 'red' }, { Location: '/foo' } );
+    response.setContent( 204 );
+
+    deepStrictEqual( response.toJSON(), {
+      isBase64Encoded: false,
+      statusCode: 204,
+      body: '',
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-store',
+        'Content-Length': 0,
+        'X-Foo': 'bar'
+      }
+    } );
+  } );
 } );
