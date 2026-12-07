@@ -8,6 +8,7 @@ const transformFns = {
 };
 
 export class ApiResponse {
+  #defaultHeaders = null;
   #headers = null;
   #statusCode = null;
   #transformFn = false;
@@ -16,7 +17,7 @@ export class ApiResponse {
 
   constructor( { headers = {}, transform } = {} ) {
     this.#transformFn = transformFns[transform] ?? ( v => v );
-    this.#headers = Object.assign( {
+    this.#defaultHeaders = Object.assign( {
       'Cache-Control': 'no-store',
       'Access-Control-Allow-Origin': '*'
     }, headers );
@@ -25,6 +26,7 @@ export class ApiResponse {
   setContent( statusCode, body, headers = {}, isBase64Encoded = false ) {
     this.#statusCode = statusCode;
     this.#isBase64Encoded = isBase64Encoded;
+    this.#headers = { ...this.#defaultHeaders };
     if ( body?.length === 0 || [ null, undefined ].includes( body ) ) {
       this.#body = '';
     } else if ( typeof body === 'object' ) {
