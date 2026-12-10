@@ -12,7 +12,7 @@ export { cwLogs, type CloudWatchLogs } from './cw_logs/index.js';
 export { timestreamQuery, type TimestreamQuery } from './timestream_query/index.js';
 export { timestreamWrite, type TimestreamWrite } from './timestream_write/index.js';
 export { sqs, type SQS } from './sqs/index.js';
-export { s3, type S3 } from './s3/index.js';
+export { s3, type S3, type S3ListResult } from './s3/index.js';
 export { athena, type Athena } from './athena/index.js';
 export { lambda, type Lambda, LambdaError } from './lambda/index.js';
 export { dynamo, type Dynamo, type DynamoQueryResult, type DynamoScanResult } from './dynamo/index.js';
