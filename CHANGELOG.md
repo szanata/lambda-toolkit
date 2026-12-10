@@ -1,5 +1,19 @@
 # lambda-toolkit
 
+## 2.8.0
+
+### Minor Changes
+
+- [#121](https://github.com/szanata/lambda-toolkit/pull/121) Added `aws.s3.list` to list the objects of a bucket, with pagination. Thanks [@lzanatta](https://github.com/lzanatta)!
+  
+  - Added `aws.s3.list( nativeArgs, options )`, which accepts the `ListObjectsV2Command` arguments as `nativeArgs` and returns `{ items, prefixes, nextToken }`.
+  - Added support for the `recursive` option to retrieve every page in a single call, and for the `paginationToken` option to resume from the `nextToken` of the previous page.
+  - Added the `S3ListResult` type.
+
+### Patch Changes
+
+- [#122](https://github.com/szanata/lambda-toolkit/pull/122) Fixed the headers of a `LambdaApi` response being kept in the responses of the following invocations. Thanks [@lzanatta](https://github.com/lzanatta)!
+
 ## 2.7.1
 
 ### Patch Changes
